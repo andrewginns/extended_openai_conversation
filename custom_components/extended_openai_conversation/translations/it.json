@@ -33,6 +33,7 @@
                         "prompt": "Modello di prompt",
                         "temperature": "Temperatura",
                         "top_p": "Top P",
+                        "reasoning_effort": "Reasoning Effort",
                         "max_function_calls_per_conversation": "Numero massimo di chiamate di funzioni per conversazione",
                         "functions": "Funzioni",
                         "attach_username": "Allega nome utente al messaggio",
@@ -41,6 +42,7 @@
                         "context_truncate_strategy": "Strategia di troncamento del contesto quando superata la soglia"
                     },
                     "data_description": {
+                        "reasoning_effort": "Constrains effort on reasoning for reasoning models. Supported values are none, minimal, low, medium, high, and xhigh. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.",
                         "use_tools": "Whether to use tool calling or function calling in the conversation. If disabled, function calling will be used (see https://platform.openai.com/docs/guides/function-calling)"
                     }
                 }

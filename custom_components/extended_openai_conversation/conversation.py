@@ -44,6 +44,7 @@ from .const import (
     CONF_MAX_FUNCTION_CALLS_PER_CONVERSATION,
     CONF_MAX_TOKENS,
     CONF_PROMPT,
+    CONF_REASONING_EFFORT,
     CONF_TEMPERATURE,
     CONF_TOP_P,
     CONF_USE_TOOLS,
@@ -55,6 +56,7 @@ from .const import (
     DEFAULT_MAX_FUNCTION_CALLS_PER_CONVERSATION,
     DEFAULT_MAX_TOKENS,
     DEFAULT_PROMPT,
+    DEFAULT_REASONING_EFFORT,
     DEFAULT_TEMPERATURE,
     DEFAULT_TOP_P,
     DEFAULT_USE_TOOLS,
@@ -339,6 +341,9 @@ class ExtendedOpenAIAgentEntity(
         max_tokens = self.options.get(CONF_MAX_TOKENS, DEFAULT_MAX_TOKENS)
         top_p = self.options.get(CONF_TOP_P, DEFAULT_TOP_P)
         temperature = self.options.get(CONF_TEMPERATURE, DEFAULT_TEMPERATURE)
+        reasoning_effort = self.options.get(
+            CONF_REASONING_EFFORT, DEFAULT_REASONING_EFFORT
+        )
         use_tools = self.options.get(CONF_USE_TOOLS, DEFAULT_USE_TOOLS)
         context_threshold = self.options.get(
             CONF_CONTEXT_THRESHOLD, DEFAULT_CONTEXT_THRESHOLD
@@ -377,6 +382,7 @@ class ExtendedOpenAIAgentEntity(
             messages=messages,
             top_p=top_p,
             temperature=temperature,
+            reasoning_effort=reasoning_effort,
             user=user_input.conversation_id,
             **token_kwargs,
             **tool_kwargs,

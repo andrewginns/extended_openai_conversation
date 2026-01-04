@@ -46,6 +46,7 @@ from .const import (
     CONF_MAX_TOKENS,
     CONF_ORGANIZATION,
     CONF_PROMPT,
+    CONF_REASONING_EFFORT,
     CONF_SKIP_AUTHENTICATION,
     CONF_TEMPERATURE,
     CONF_TOP_P,
@@ -63,6 +64,7 @@ from .const import (
     DEFAULT_MAX_TOKENS,
     DEFAULT_NAME,
     DEFAULT_PROMPT,
+    DEFAULT_REASONING_EFFORT,
     DEFAULT_SKIP_AUTHENTICATION,
     DEFAULT_TEMPERATURE,
     DEFAULT_TOP_P,
@@ -107,6 +109,7 @@ DEFAULT_OPTIONS = types.MappingProxyType(
         CONF_MAX_FUNCTION_CALLS_PER_CONVERSATION: DEFAULT_MAX_FUNCTION_CALLS_PER_CONVERSATION,
         CONF_TOP_P: DEFAULT_TOP_P,
         CONF_TEMPERATURE: DEFAULT_TEMPERATURE,
+        CONF_REASONING_EFFORT: DEFAULT_REASONING_EFFORT,
         CONF_FUNCTIONS: DEFAULT_CONF_FUNCTIONS_STR,
         CONF_ATTACH_USERNAME: DEFAULT_ATTACH_USERNAME,
         CONF_USE_TOOLS: DEFAULT_USE_TOOLS,
@@ -287,6 +290,23 @@ class ExtendedOpenAISubentryFlowHandler(ConfigSubentryFlow):
                 description={"suggested_value": options.get(CONF_TEMPERATURE)},
                 default=DEFAULT_TEMPERATURE,
             ): NumberSelector(NumberSelectorConfig(min=0, max=1, step=0.05)),
+            vol.Optional(
+                CONF_REASONING_EFFORT,
+                description={"suggested_value": options.get(CONF_REASONING_EFFORT)},
+                default=DEFAULT_REASONING_EFFORT,
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(value="none", label="None"),
+                        SelectOptionDict(value="minimal", label="Minimal"),
+                        SelectOptionDict(value="low", label="Low"),
+                        SelectOptionDict(value="medium", label="Medium"),
+                        SelectOptionDict(value="high", label="High"),
+                        SelectOptionDict(value="xhigh", label="XHigh"),
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Optional(
                 CONF_MAX_FUNCTION_CALLS_PER_CONVERSATION,
                 description={
