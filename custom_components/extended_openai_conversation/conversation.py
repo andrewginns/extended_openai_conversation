@@ -44,6 +44,8 @@ from .const import (
     CONF_MAX_FUNCTION_CALLS_PER_CONVERSATION,
     CONF_MAX_TOKENS,
     CONF_PROMPT,
+    CONF_REASONING_EFFORT,
+    CONF_REASONING_EFFORT_ENABLED,
     CONF_TEMPERATURE,
     CONF_TOP_P,
     CONF_USE_TOOLS,
@@ -55,6 +57,8 @@ from .const import (
     DEFAULT_MAX_FUNCTION_CALLS_PER_CONVERSATION,
     DEFAULT_MAX_TOKENS,
     DEFAULT_PROMPT,
+    DEFAULT_REASONING_EFFORT,
+    DEFAULT_REASONING_EFFORT_ENABLED,
     DEFAULT_TEMPERATURE,
     DEFAULT_TOP_P,
     DEFAULT_USE_TOOLS,
@@ -339,6 +343,12 @@ class ExtendedOpenAIAgentEntity(
         max_tokens = self.options.get(CONF_MAX_TOKENS, DEFAULT_MAX_TOKENS)
         top_p = self.options.get(CONF_TOP_P, DEFAULT_TOP_P)
         temperature = self.options.get(CONF_TEMPERATURE, DEFAULT_TEMPERATURE)
+        reasoning_effort = self.options.get(
+            CONF_REASONING_EFFORT, DEFAULT_REASONING_EFFORT
+        )
+        reasoning_effort_enabled = self.options.get(
+            CONF_REASONING_EFFORT_ENABLED, DEFAULT_REASONING_EFFORT_ENABLED
+        )
         use_tools = self.options.get(CONF_USE_TOOLS, DEFAULT_USE_TOOLS)
         context_threshold = self.options.get(
             CONF_CONTEXT_THRESHOLD, DEFAULT_CONTEXT_THRESHOLD
@@ -372,15 +382,20 @@ class ExtendedOpenAIAgentEntity(
         )
         token_kwargs = {"max_completion_tokens": max_tokens} if use_new_token_param else {"max_tokens": max_tokens}
 
-        response = await self.client.chat.completions.create(
-            model=model,
-            messages=messages,
-            top_p=top_p,
-            temperature=temperature,
-            user=user_input.conversation_id,
+        request_kwargs = {
+            "model": model,
+            "messages": messages,
+            "top_p": top_p,
+            "temperature": temperature,
+            "user": user_input.conversation_id,
             **token_kwargs,
             **tool_kwargs,
-        )
+        }
+
+        if reasoning_effort_enabled:
+            request_kwargs["reasoning_effort"] = reasoning_effort
+
+        response = await self.client.chat.completions.create(**request_kwargs)
 
         _LOGGER.info("Response %s", json.dumps(response.model_dump(exclude_none=True)))
 
