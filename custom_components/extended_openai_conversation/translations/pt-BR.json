@@ -34,6 +34,8 @@
                         "prompt": "Template do Prompt",
                         "temperature": "Temperatura",
                         "top_p": "Top P",
+                        "reasoning_effort": "Reasoning effort",
+                        "reasoning_effort_enabled": "Enable reasoning effort",
                         "max_function_calls_per_conversation": "Quantidade máxima de chamadas por conversação",
                         "functions": "Funções",
                         "attach_username": "Anexar nome do usuário na mensagem",
@@ -42,7 +44,8 @@
                         "context_truncate_strategy": "Estratégia de truncamento de contexto quando o limite é excedido"
                     },
                     "data_description": {
-                        "use_tools": "Whether to use tool calling or function calling in the conversation. If disabled, function calling will be used (see https://platform.openai.com/docs/guides/function-calling)"
+                        "use_tools": "Whether to use tool calling or function calling in the conversation. If disabled, function calling will be used (see https://platform.openai.com/docs/guides/function-calling)",
+                        "reasoning_effort_enabled": "Send the reasoning setting with requests. Some models do not support reasoning or all effort levels, and may error."
                     }
                 }
             }
